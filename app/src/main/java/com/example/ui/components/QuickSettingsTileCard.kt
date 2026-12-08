@@ -9,10 +9,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,16 +35,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.DevToggleTileService
 import com.example.R
-import com.example.ui.theme.CyanSecondary
-import com.example.ui.theme.EmeraldPrimary
+import com.example.ui.theme.DevToggleTheme
 
 @Composable
 fun QuickSettingsTileCard(
@@ -51,107 +53,105 @@ fun QuickSettingsTileCard(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val colorScheme = MaterialTheme.colorScheme
+    val extendedColors = DevToggleTheme.extendedColors
+
+    val tileBg = if (isDevEnabled) extendedColors.successContainer else colorScheme.surface
+    val tileBorder = if (isDevEnabled) extendedColors.success.copy(alpha = 0.45f) else colorScheme.outlineVariant
+    val tileTitleColor = if (isDevEnabled) extendedColors.onSuccessContainer else colorScheme.onSurface
 
     Card(
         modifier = modifier
             .fillMaxWidth()
             .testTag("qs_tile_card"),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = colorScheme.surfaceVariant
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(18.dp)
+                .padding(14.dp),
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.DashboardCustomize,
-                    contentDescription = null,
-                    tint = CyanSecondary,
-                    modifier = Modifier.size(24.dp)
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Column {
-                    Text(
-                        text = "Quick Settings Shade Tile",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+            Column {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.DashboardCustomize,
+                        contentDescription = null,
+                        tint = colorScheme.secondary,
+                        modifier = Modifier.size(20.dp)
                     )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Toggle from Android's notification pull-down",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        text = stringResource(R.string.qs_card_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() }
                     )
                 }
-            }
 
-            Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-            // Visual QS Tile Pill
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(if (isDevEnabled) EmeraldPrimary.copy(alpha = 0.15f) else Color(0xFF1E2128))
-                    .border(
-                        1.dp,
-                        if (isDevEnabled) EmeraldPrimary.copy(alpha = 0.4f) else Color(0xFF333842),
-                        RoundedCornerShape(16.dp)
-                    )
-                    .padding(14.dp)
-            ) {
+                // Compact Theme-aware QS Tile Preview Pill
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(tileBg)
+                        .border(1.dp, tileBorder, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
                         Box(
                             modifier = Modifier
-                                .size(40.dp)
+                                .size(30.dp)
                                 .clip(CircleShape)
-                                .background(if (isDevEnabled) EmeraldPrimary else Color(0xFF374151)),
+                                .background(
+                                    if (isDevEnabled) extendedColors.success else colorScheme.surfaceContainerHigh
+                                ),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Code,
                                 contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(20.dp)
+                                tint = if (isDevEnabled) extendedColors.onSuccess else colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(16.dp)
                             )
                         }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                text = "Dev Options",
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontSize = 14.sp
-                            )
-                            Text(
-                                text = if (isDevEnabled) "Active" else "Inactive",
-                                color = if (isDevEnabled) EmeraldPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = 12.sp
-                            )
-                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(
+                                if (isDevEnabled) R.string.qs_status_active else R.string.qs_status_inactive
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = tileTitleColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
 
                     Text(
-                        text = if (isDevEnabled) "ON" else "OFF",
-                        fontWeight = FontWeight.Bold,
-                        color = if (isDevEnabled) EmeraldPrimary else Color(0xFF9CA3AF),
-                        fontSize = 13.sp
+                        text = stringResource(if (isDevEnabled) R.string.status_on else R.string.status_off),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = tileTitleColor
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 Button(
@@ -165,37 +165,42 @@ fun QuickSettingsTileCard(
                                 context.mainExecutor
                             ) { resultCode ->
                                 if (resultCode == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED) {
-                                    onTileAddedFeedback("Dev Options tile added to Quick Settings!")
+                                    onTileAddedFeedback(context.getString(R.string.qs_added_feedback))
                                 }
                             }
                         } catch (e: Exception) {
-                            onTileAddedFeedback("Swipe down notification shade, tap pencil icon to add tile")
+                            onTileAddedFeedback(context.getString(R.string.qs_add_fallback_feedback))
                         }
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("add_qs_tile_button"),
                     shape = RoundedCornerShape(12.dp),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        containerColor = colorScheme.secondaryContainer,
+                        contentColor = colorScheme.onSecondaryContainer
                     )
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Add 'Dev Options' Tile to Quick Settings", fontSize = 13.sp)
+                    Text(
+                        text = stringResource(R.string.qs_add_button),
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             } else {
                 Text(
-                    text = "Tip: Swipe down twice from the top of your screen, tap the pencil edit button, and drag 'Dev Options' into your active tiles.",
+                    text = stringResource(R.string.qs_legacy_tip),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    lineHeight = 16.sp
+                    color = colorScheme.onSurfaceVariant
                 )
             }
         }

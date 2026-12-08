@@ -8,8 +8,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
 import com.example.ui.MainScreen
 import com.example.ui.theme.MyApplicationTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
@@ -55,9 +59,17 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refreshState() {
-        isDevEnabled = DevSettingsManager.isDevSettingsEnabled(this)
-        isUsbDebuggingEnabled = DevSettingsManager.isUsbDebuggingEnabled(this)
-        hasWriteSecurePermission = DevSettingsManager.canWriteSecureSettings(this)
-        DevToggleWidgetProvider.updateAllWidgets(this)
+        lifecycleScope.launch {
+            val (devEnabled, usbEnabled, hasPerm) = withContext(Dispatchers.IO) {
+                val dev = DevSettingsManager.isDevSettingsEnabled(this@MainActivity)
+                val usb = DevSettingsManager.isUsbDebuggingEnabled(this@MainActivity)
+                val perm = DevSettingsManager.canWriteSecureSettings(this@MainActivity)
+                DevToggleWidgetProvider.updateAllWidgets(this@MainActivity)
+                Triple(dev, usb, perm)
+            }
+            isDevEnabled = devEnabled
+            isUsbDebuggingEnabled = usbEnabled
+            hasWriteSecurePermission = hasPerm
+        }
     }
 }

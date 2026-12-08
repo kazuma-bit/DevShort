@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DevToggle</string>
     <string name="widget_name">Developer Settings Toggle</string>
@@ -7,4 +8,75 @@
     <string name="status_off">OFF</string>
     <string name="tap_to_toggle">Tap to toggle</string>
     <string name="tap_to_open">Tap to open settings</string>
+    <string name="tap_to_turn_off">Tap to turn OFF</string>
+    <string name="tap_to_turn_on">Tap to turn ON</string>
+
+    <!-- Main Screen -->
+    <string name="refresh_status_cd">Refresh status</string>
+    <string name="msg_status_refreshed">Status refreshed</string>
+    <string name="msg_dev_turned_on">Developer Options turned ON</string>
+    <string name="msg_dev_turned_off">Developer Options turned OFF</string>
+    <string name="msg_toggle_fallback">Could not toggle setting directly; opening settings…</string>
+    <string name="msg_open_dev_needs_adb">Opening Developer Options (Grant ADB for background 1-tap toggling)</string>
+    <string name="msg_usb_enabled">USB Debugging enabled</string>
+    <string name="msg_usb_disabled">USB Debugging disabled</string>
+    <string name="msg_widget_pin_fallback">Touch &amp; hold your home screen and choose \'Widgets\' &gt; \'DevToggle\'</string>
+    <string name="msg_adb_copied">ADB command copied to clipboard</string>
+    <string name="msg_permission_granted">Success! WRITE_SECURE_SETTINGS is granted</string>
+    <string name="msg_permission_not_detected">Permission not detected yet. Make sure to run the ADB command.</string>
+    <string name="msg_open_settings_failed">Could not open settings</string>
+    <string name="footer_tagline">DevToggle • Fast developer settings switch &amp; widget</string>
+
+    <!-- Hero Toggle Card -->
+    <string name="hero_status_active">DEVELOPER OPTIONS ACTIVE</string>
+    <string name="hero_status_disabled">DEVELOPER OPTIONS DISABLED</string>
+    <string name="hero_title">Developer Options</string>
+    <string name="hero_subtitle_enabled">Currently Enabled (1)</string>
+    <string name="hero_subtitle_disabled">Currently Disabled (0)</string>
+    <string name="hero_open_settings">Open System Developer Options</string>
+
+    <!-- Widget Preview Card -->
+    <string name="widget_card_title">Home Widget</string>
+    <string name="widget_card_subtitle">1-Tap toggle right from your home screen</string>
+    <string name="widget_preview_label">Widget Live Preview (Tap below to test)</string>
+    <string name="widget_preview_title">Developer Settings</string>
+    <string name="widget_preview_click_label">Test widget toggle</string>
+    <string name="widget_add_button">Pin Widget</string>
+    <string name="widget_a11y_state_on">Developer Options widget, currently ON. Tap to toggle.</string>
+    <string name="widget_a11y_state_off">Developer Options widget, currently OFF. Tap to toggle.</string>
+
+    <!-- ADB Permission Card -->
+    <string name="adb_card_title">Direct 1-Tap Toggle Status</string>
+    <string name="adb_ready_title">1-Tap Toggle Ready</string>
+    <string name="adb_status_granted">WRITE_SECURE_SETTINGS Granted</string>
+    <string name="adb_status_required">Requires One-Time ADB Grant</string>
+    <string name="adb_granted_body">Full background permission granted! Tapping the Home Screen Widget or Quick Settings Tile toggles developer options instantly without navigating away.</string>
+    <string name="adb_required_body">Android protects system settings. Without ADB permission, widget taps will open the Developer Options screen directly. To unlock silent 1-tap toggling, run the command below.</string>
+    <string name="adb_terminal_label">ADB Shell Command</string>
+    <string name="adb_tap_to_copy">TAP TO COPY</string>
+    <string name="adb_copy_click_label">Copy ADB command</string>
+    <string name="adb_copy_button">Copy Command</string>
+    <string name="adb_check_button">Check Status</string>
+    <string name="adb_instructions_toggle">Step-by-step setup instructions</string>
+    <string name="state_expanded">Expanded</string>
+    <string name="state_collapsed">Collapsed</string>
+    <string name="adb_instructions_body">1. Enable USB Debugging in System Developer Options.\n2. Connect your phone to your computer via USB (or use Wireless Debugging / Shizuku app on device).\n3. Paste and run the command in your computer\'s terminal or command prompt.\n4. Return to DevToggle and tap \'Check Status\'. Direct 1-tap toggling is now active forever!</string>
+
+    <!-- Quick Settings Tile Card -->
+    <string name="qs_card_title">QS Shade Tile</string>
+    <string name="qs_card_subtitle">Toggle from Android\'s notification pull-down</string>
+    <string name="qs_status_active">Active</string>
+    <string name="qs_status_inactive">Inactive</string>
+    <string name="qs_add_button">Add Tile</string>
+    <string name="qs_added_feedback">Dev Options tile added to Quick Settings!</string>
+    <string name="qs_add_fallback_feedback">Swipe down notification shade, tap pencil icon to add tile</string>
+    <string name="qs_legacy_tip">Swipe down shade, tap pencil to add \'Dev Options\'.</string>
+
+    <!-- Extra Dev Tools Card -->
+    <string name="extra_card_title">Developer Quick Controls</string>
+    <string name="extra_usb_title">USB Debugging</string>
+    <string name="extra_usb_active">Active (adb enabled)</string>
+    <string name="extra_usb_disabled">Disabled</string>
+    <string name="extra_device_info">Android %1$s (API %2$d) • %3$s</string>
+    <string name="extra_open_system_settings">Settings</string>
 </resources>

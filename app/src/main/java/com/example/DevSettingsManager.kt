@@ -22,7 +22,7 @@ object DevSettingsManager {
     private const val TAG = "DevSettingsManager"
 
     // Package name for ADB command
-    const val ADB_GRANT_COMMAND = "adb shell pm grant com.example android.permission.WRITE_SECURE_SETTINGS"
+    val ADB_GRANT_COMMAND = "adb shell pm grant ${BuildConfig.APPLICATION_ID} android.permission.WRITE_SECURE_SETTINGS"
 
     /**
      * Checks if Developer Options is currently enabled on the system.
@@ -54,12 +54,24 @@ object DevSettingsManager {
      * Returns true if successful, false otherwise.
      */
     fun setDevSettingsEnabled(context: Context, enabled: Boolean): Boolean {
+        val value = if (enabled) 1 else 0
         return try {
             val result = Settings.Global.putInt(
                 context.contentResolver,
                 Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
-                if (enabled) 1 else 0
+                value
             )
+            // Some OEM Settings apps (e.g. MIUI/HyperOS, ColorOS, older One UI) also read
+            // the legacy Settings.Secure key when opening Developer Options.
+            try {
+                @Suppress("DEPRECATION")
+                Settings.Secure.putInt(
+                    context.contentResolver,
+                    Settings.Secure.DEVELOPMENT_SETTINGS_ENABLED,
+                    value
+                )
+            } catch (_: Exception) {
+            }
             vibrate(context)
             result
         } catch (e: Exception) {
@@ -102,22 +114,49 @@ object DevSettingsManager {
 
     /**
      * Opens the system Developer Options settings screen.
+     * Syncs both Global and Secure flags first when WRITE_SECURE_SETTINGS is available
+     * to prevent OEM Settings apps from rejecting the intent with "Please enable developer options first."
      */
     fun openDeveloperSettings(context: Context) {
-        val intent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-        }
-        try {
-            context.startActivity(intent)
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not open developer settings directly, opening general settings", e)
+        if (canWriteSecureSettings(context) && isDevSettingsEnabled(context)) {
             try {
-                val fallbackIntent = Intent(Settings.ACTION_SETTINGS).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                }
-                context.startActivity(fallbackIntent)
-            } catch (e2: Exception) {
-                Log.e(TAG, "Could not open settings", e2)
+                Settings.Global.putInt(
+                    context.contentResolver,
+                    Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
+                    1
+                )
+                @Suppress("DEPRECATION")
+                Settings.Secure.putInt(
+                    context.contentResolver,
+                    Settings.Secure.DEVELOPMENT_SETTINGS_ENABLED,
+                    1
+                )
+            } catch (_: Exception) {
+            }
+        }
+
+        val intents = listOf(
+            Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            },
+            Intent().apply {
+                setClassName(
+                    "com.android.settings",
+                    "com.android.settings.Settings\$DevelopmentSettingsDashboardActivity"
+                )
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            },
+            Intent(Settings.ACTION_SETTINGS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        )
+
+        for (intent in intents) {
+            try {
+                context.startActivity(intent)
+                return
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not launch ${intent.action ?: intent.component}", e)
             }
         }
     }

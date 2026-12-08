@@ -7,22 +7,21 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DeveloperMode
-import androidx.compose.material.icons.filled.PowerSettingsNew
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -36,13 +35,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.ui.theme.EmeraldPrimary
-import com.example.ui.theme.OffRed
+import com.example.R
+import com.example.ui.theme.DevToggleTheme
 
 @Composable
 fun HeroToggleCard(
@@ -52,58 +53,55 @@ fun HeroToggleCard(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val statusColor by animateColorAsState(
-        targetValue = if (isDevEnabled) EmeraldPrimary else Color(0xFF6B7280),
-        animationSpec = tween(durationMillis = 300),
-        label = "statusColor"
+    val extendedColors = DevToggleTheme.extendedColors
+    val colorScheme = MaterialTheme.colorScheme
+
+    val statusContainerColor by animateColorAsState(
+        targetValue = if (isDevEnabled) extendedColors.successContainer else colorScheme.surfaceContainerHigh,
+        animationSpec = tween(durationMillis = 250),
+        label = "statusContainerColor"
+    )
+    val statusContentColor by animateColorAsState(
+        targetValue = if (isDevEnabled) extendedColors.onSuccessContainer else colorScheme.onSurfaceVariant,
+        animationSpec = tween(durationMillis = 250),
+        label = "statusContentColor"
+    )
+    val statusIndicatorColor by animateColorAsState(
+        targetValue = if (isDevEnabled) extendedColors.success else colorScheme.onSurfaceVariant,
+        animationSpec = tween(durationMillis = 250),
+        label = "statusIndicatorColor"
     )
 
     Card(
         modifier = modifier
             .fillMaxWidth()
             .testTag("hero_toggle_card"),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = colorScheme.surfaceVariant
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(14.dp)
         ) {
-            // Status Header Pill
+            // Compact Primary Toggle Row (merged TalkBack semantics)
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(30.dp))
-                    .background(statusColor.copy(alpha = 0.15f))
-                    .border(1.dp, statusColor.copy(alpha = 0.4f), RoundedCornerShape(30.dp))
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(10.dp)
-                        .clip(CircleShape)
-                        .background(statusColor)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = if (isDevEnabled) "DEVELOPER OPTIONS ACTIVE" else "DEVELOPER OPTIONS DISABLED",
-                    color = statusColor,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.5.sp
-                )
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Large Icon and Interactive Toggle
-            Row(
-                modifier = Modifier.fillMaxWidth(),
+                    .fillMaxWidth()
+                    .heightIn(min = 60.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(colorScheme.surface)
+                    .border(1.dp, colorScheme.outlineVariant, RoundedCornerShape(14.dp))
+                    .toggleable(
+                        value = isDevEnabled,
+                        role = Role.Switch,
+                        onValueChange = { onToggle() }
+                    )
+                    .testTag("toggle_dev_button")
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -113,71 +111,79 @@ fun HeroToggleCard(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(56.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(statusColor.copy(alpha = 0.2f)),
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(statusContainerColor),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.DeveloperMode,
-                            contentDescription = "Developer Mode",
-                            tint = statusColor,
-                            modifier = Modifier.size(32.dp)
+                            contentDescription = null,
+                            tint = statusContentColor,
+                            modifier = Modifier.size(24.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
                     Column {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.hero_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier
+                                    .weight(1f, fill = false)
+                                    .semantics { heading() }
+                            )
+                            Row(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(statusContainerColor)
+                                    .padding(horizontal = 7.dp, vertical = 2.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(6.dp)
+                                        .clip(CircleShape)
+                                        .background(statusIndicatorColor)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = stringResource(
+                                        if (isDevEnabled) R.string.status_on else R.string.status_off
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = statusContentColor
+                                )
+                            }
+                        }
                         Text(
-                            text = "Developer Options",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = if (isDevEnabled) "Currently Enabled (1)" else "Currently Disabled (0)",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            text = stringResource(
+                                if (isDevEnabled) R.string.hero_subtitle_enabled else R.string.hero_subtitle_disabled
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colorScheme.onSurfaceVariant
                         )
                     }
                 }
 
+                Spacer(modifier = Modifier.width(8.dp))
+
                 Switch(
                     checked = isDevEnabled,
-                    onCheckedChange = { onToggle() },
+                    onCheckedChange = null,
                     modifier = Modifier.testTag("master_toggle_switch"),
                     colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = EmeraldPrimary,
-                        uncheckedThumbColor = Color.LightGray,
-                        uncheckedTrackColor = MaterialTheme.colorScheme.outline
+                        checkedThumbColor = extendedColors.onSuccess,
+                        checkedTrackColor = extendedColors.success,
+                        uncheckedThumbColor = colorScheme.outline,
+                        uncheckedTrackColor = colorScheme.surfaceContainerHigh
                     )
-                )
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Primary Toggle Button
-            Button(
-                onClick = onToggle,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .testTag("toggle_dev_button"),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isDevEnabled) OffRed else EmeraldPrimary
-                )
-            ) {
-                Icon(
-                    imageVector = Icons.Default.PowerSettingsNew,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = if (isDevEnabled) "Turn Developer Options OFF" else "Turn Developer Options ON",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold
                 )
             }
 
@@ -188,9 +194,10 @@ fun HeroToggleCard(
                 onClick = onOpenSettings,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("open_settings_button"),
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(12.dp),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.OpenInNew,
@@ -199,8 +206,8 @@ fun HeroToggleCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Open System Developer Options",
-                    fontSize = 14.sp
+                    text = stringResource(R.string.hero_open_settings),
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         }

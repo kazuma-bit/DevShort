@@ -116,7 +116,7 @@ class DevToggleWidgetProvider : AppWidgetProvider() {
             if (hasPermission) {
                 views.setTextViewText(
                     R.id.widget_subtitle,
-                    if (isEnabled) "Tap to turn OFF" else "Tap to turn ON"
+                    context.getString(if (isEnabled) R.string.tap_to_turn_off else R.string.tap_to_turn_on)
                 )
             } else {
                 views.setTextViewText(
@@ -124,6 +124,13 @@ class DevToggleWidgetProvider : AppWidgetProvider() {
                     context.getString(R.string.tap_to_open)
                 )
             }
+
+            views.setContentDescription(
+                R.id.widget_root,
+                context.getString(
+                    if (isEnabled) R.string.widget_a11y_state_on else R.string.widget_a11y_state_off
+                )
+            )
 
             // Clicking toggles developer options (or opens if permission not granted)
             val toggleIntent = Intent(context, DevToggleWidgetProvider::class.java).apply {
@@ -137,7 +144,6 @@ class DevToggleWidgetProvider : AppWidgetProvider() {
             )
 
             views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
-            views.setOnClickPendingIntent(R.id.widget_power_icon, pendingIntent)
 
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
