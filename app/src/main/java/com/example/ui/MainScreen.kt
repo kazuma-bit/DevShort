@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -48,6 +47,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -181,7 +181,6 @@ fun MainScreen(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 WidgetPreviewCard(
                     isDevEnabled = isDevEnabled,
-                    hasWriteSecurePermission = hasWriteSecurePermission,
                     onPinWidget = { handlePinWidget() },
                     onSimulateWidgetClick = { handleToggleDevSettings() }
                 )
@@ -199,7 +198,6 @@ fun MainScreen(
             ) {
                 WidgetPreviewCard(
                     isDevEnabled = isDevEnabled,
-                    hasWriteSecurePermission = hasWriteSecurePermission,
                     onPinWidget = { handlePinWidget() },
                     onSimulateWidgetClick = { handleToggleDevSettings() },
                     modifier = Modifier
@@ -227,7 +225,7 @@ fun MainScreen(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Code,
+                            painter = painterResource(R.drawable.ic_developer_mode),
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(24.dp)
@@ -294,7 +292,6 @@ fun MainScreen(
                             ) {
                                 HeroToggleCard(
                                     isDevEnabled = isDevEnabled,
-                                    hasWriteSecurePermission = hasWriteSecurePermission,
                                     onToggle = { handleToggleDevSettings() },
                                     onOpenSettings = {
                                         DevSettingsManager.openDeveloperSettings(context)
@@ -313,7 +310,6 @@ fun MainScreen(
                                 ShortcutTilesGrid()
                                 ExtraDevToolsCard(
                                     isUsbDebuggingEnabled = isUsbDebuggingEnabled,
-                                    hasWriteSecurePermission = hasWriteSecurePermission,
                                     onToggleUsbDebugging = { handleToggleUsbDebugging() },
                                     onOpenSystemSettings = { handleOpenSystemSettings() }
                                 )
@@ -324,7 +320,6 @@ fun MainScreen(
                     item(key = "hero_toggle", contentType = "hero") {
                         HeroToggleCard(
                             isDevEnabled = isDevEnabled,
-                            hasWriteSecurePermission = hasWriteSecurePermission,
                             onToggle = { handleToggleDevSettings() },
                             onOpenSettings = {
                                 DevSettingsManager.openDeveloperSettings(context)
@@ -340,7 +335,6 @@ fun MainScreen(
                     item(key = "extra_dev_tools", contentType = "controls") {
                         ExtraDevToolsCard(
                             isUsbDebuggingEnabled = isUsbDebuggingEnabled,
-                            hasWriteSecurePermission = hasWriteSecurePermission,
                             onToggleUsbDebugging = { handleToggleUsbDebugging() },
                             onOpenSystemSettings = { handleOpenSystemSettings() }
                         )

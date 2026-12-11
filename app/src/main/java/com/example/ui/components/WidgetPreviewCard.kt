@@ -17,10 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddBox
-import androidx.compose.material.icons.filled.PowerSettingsNew
-import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -34,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -48,7 +45,6 @@ import com.example.ui.theme.DevToggleTheme
 @Composable
 fun WidgetPreviewCard(
     isDevEnabled: Boolean,
-    hasWriteSecurePermission: Boolean,
     onPinWidget: () -> Unit,
     onSimulateWidgetClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -78,7 +74,7 @@ fun WidgetPreviewCard(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Widgets,
+                        painter = painterResource(R.drawable.ic_widgets),
                         contentDescription = null,
                         tint = colorScheme.primary,
                         modifier = Modifier.size(20.dp)
@@ -150,7 +146,7 @@ fun WidgetPreviewCard(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.PowerSettingsNew,
+                                painter = painterResource(R.drawable.ic_power),
                                 contentDescription = null,
                                 tint = if (isDevEnabled) extendedColors.onSuccess else colorScheme.surface,
                                 modifier = Modifier.size(16.dp)
@@ -176,7 +172,7 @@ fun WidgetPreviewCard(
                 )
             ) {
                 Icon(
-                    imageVector = Icons.Default.AddBox,
+                    painter = painterResource(R.drawable.ic_add_box),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp)
                 )

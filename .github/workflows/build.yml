@@ -30,51 +30,28 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Prepare Android Project
+      - name: Prepare Gradle Wrapper & Optional Release Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          echo "=== Preparing Android Build Environment ==="
-
-          # 1. Ensure .env and .env.example exist for Secrets Gradle Plugin
-          touch .env .env.example
-
-          # 2. Generate debug.keystore required by app's debugConfig signing
-          if [ ! -f "debug.keystore" ]; then
-            echo "Generating debug.keystore..."
-            keytool -genkey -v -keystore debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
+          chmod +x gradlew
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > my-upload-key.jks
           fi
-
-          # 3. Ensure gradlew is executable
-          chmod +x gradlew || true
-
-          echo "=== Setup complete ==="
-          ls -la debug.keystore .env
 
       - name: Run Unit Tests
-        run: |
-          if ./gradlew :app:tasks --all --no-daemon 2>&1 | grep -q "testDebugUnitTest"; then
-            echo "Running :app:testDebugUnitTest..."
-            ./gradlew :app:testDebugUnitTest --no-daemon
-          elif ./gradlew :app:tasks --all --no-daemon 2>&1 | grep -q "test "; then
-            echo "Running :app:test..."
-            ./gradlew :app:test --no-daemon || true
-          else
-            echo "No unit tests to run."
-          fi
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
 
-      - name: Build Release & Debug APKs
+      - name: Build Release APK
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
 
-      - name: Upload Optimized Release APK
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
           name: devtoggle-release-apk
           path: "**/build/outputs/apk/release/*.apk"
           if-no-files-found: error
-          

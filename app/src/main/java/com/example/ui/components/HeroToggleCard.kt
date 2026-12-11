@@ -19,9 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.DeveloperMode
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -36,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -48,7 +46,6 @@ import com.example.ui.theme.DevToggleTheme
 @Composable
 fun HeroToggleCard(
     isDevEnabled: Boolean,
-    hasWriteSecurePermission: Boolean,
     onToggle: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
@@ -117,7 +114,7 @@ fun HeroToggleCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Default.DeveloperMode,
+                            painter = painterResource(R.drawable.ic_dev_phone),
                             contentDescription = null,
                             tint = statusContentColor,
                             modifier = Modifier.size(24.dp)
@@ -200,7 +197,7 @@ fun HeroToggleCard(
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                    painter = painterResource(R.drawable.ic_open_in_new),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )

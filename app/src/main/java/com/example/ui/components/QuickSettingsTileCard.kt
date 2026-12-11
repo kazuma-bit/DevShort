@@ -22,8 +22,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.DashboardCustomize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -37,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -81,7 +80,7 @@ fun QuickSettingsTileCard(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
-                        imageVector = Icons.Default.DashboardCustomize,
+                        painter = painterResource(R.drawable.ic_dashboard_customize),
                         contentDescription = null,
                         tint = colorScheme.secondary,
                         modifier = Modifier.size(20.dp)
@@ -125,7 +124,7 @@ fun QuickSettingsTileCard(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Code,
+                                painter = painterResource(R.drawable.ic_developer_mode),
                                 contentDescription = null,
                                 tint = if (isDevEnabled) extendedColors.onSuccess else colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp)
@@ -161,11 +160,14 @@ fun QuickSettingsTileCard(
                             statusBarManager?.requestAddTileService(
                                 ComponentName(context, DevToggleTileService::class.java),
                                 context.getString(R.string.tile_label),
-                                Icon.createWithResource(context, R.drawable.ic_tile_developer),
+                                Icon.createWithResource(context, R.drawable.ic_developer_mode),
                                 context.mainExecutor
                             ) { resultCode ->
-                                if (resultCode == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED) {
-                                    onTileAddedFeedback(context.getString(R.string.qs_added_feedback))
+                                when (resultCode) {
+                                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ->
+                                        onTileAddedFeedback(context.getString(R.string.qs_added_feedback))
+                                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED ->
+                                        onTileAddedFeedback(context.getString(R.string.qs_already_added_feedback))
                                 }
                             }
                         } catch (e: Exception) {

@@ -6,8 +6,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.provider.Settings
 import android.widget.RemoteViews
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 
 class DevToggleWidgetProvider : AppWidgetProvider() {
@@ -22,44 +22,7 @@ class DevToggleWidgetProvider : AppWidgetProvider() {
         }
     }
 
-    override fun onReceive(context: Context, intent: Intent) {
-        super.onReceive(context, intent)
-        if (intent.action == ACTION_TOGGLE) {
-            handleToggle(context)
-        } else if (intent.action == ACTION_OPEN) {
-            DevSettingsManager.openDeveloperSettings(context)
-        }
-    }
-
-    private fun handleToggle(context: Context) {
-        val hasPermission = DevSettingsManager.canWriteSecureSettings(context)
-        if (hasPermission) {
-            val isCurrentlyOn = DevSettingsManager.isDevSettingsEnabled(context)
-            val newState = !isCurrentlyOn
-            val success = DevSettingsManager.setDevSettingsEnabled(context, newState)
-            if (success) {
-                val message = if (newState) "Developer Options: ON" else "Developer Options: OFF"
-                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(context, "Failed to toggle setting", Toast.LENGTH_SHORT).show()
-                DevSettingsManager.openDeveloperSettings(context)
-            }
-        } else {
-            // Cannot directly toggle without WRITE_SECURE_SETTINGS, open developer settings
-            DevSettingsManager.openDeveloperSettings(context)
-            Toast.makeText(
-                context,
-                "Grant ADB permission in app for direct 1-tap toggling",
-                Toast.LENGTH_LONG
-            ).show()
-        }
-        updateAllWidgets(context)
-    }
-
     companion object {
-        const val ACTION_TOGGLE = "com.example.devtoggle.ACTION_TOGGLE"
-        const val ACTION_OPEN = "com.example.devtoggle.ACTION_OPEN"
-
         fun updateAllWidgets(context: Context) {
             val appWidgetManager = AppWidgetManager.getInstance(context)
             val thisWidget = ComponentName(context, DevToggleWidgetProvider::class.java)
@@ -132,16 +95,33 @@ class DevToggleWidgetProvider : AppWidgetProvider() {
                 )
             )
 
-            // Clicking toggles developer options (or opens if permission not granted)
-            val toggleIntent = Intent(context, DevToggleWidgetProvider::class.java).apply {
-                action = ACTION_TOGGLE
+            val pendingIntent = if (hasPermission) {
+                val toggleIntent = Intent(context, WidgetToggleReceiver::class.java).apply {
+                    action = WidgetToggleReceiver.ACTION_TOGGLE
+                }
+                PendingIntent.getBroadcast(
+                    context,
+                    appWidgetId,
+                    toggleIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+            } else {
+                // Launch Settings directly via getActivity so Android 14+ BAL rules do not block it
+                val devIntent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                val openIntent = if (devIntent.resolveActivity(context.packageManager) != null) {
+                    devIntent
+                } else {
+                    Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                PendingIntent.getActivity(
+                    context,
+                    appWidgetId,
+                    openIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
             }
-            val pendingIntent = PendingIntent.getBroadcast(
-                context,
-                appWidgetId,
-                toggleIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
 
             views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
 

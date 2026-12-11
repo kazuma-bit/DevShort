@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -32,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -44,7 +44,6 @@ import com.example.ui.theme.DevToggleTheme
 @Composable
 fun ExtraDevToolsCard(
     isUsbDebuggingEnabled: Boolean,
-    hasWriteSecurePermission: Boolean,
     onToggleUsbDebugging: () -> Unit,
     onOpenSystemSettings: () -> Unit,
     modifier: Modifier = Modifier
@@ -86,7 +85,7 @@ fun ExtraDevToolsCard(
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Usb,
+                        painter = painterResource(R.drawable.ic_usb),
                         contentDescription = null,
                         tint = colorScheme.primary,
                         modifier = Modifier.size(20.dp)

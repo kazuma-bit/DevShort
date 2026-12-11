@@ -56,7 +56,7 @@ Android protects system settings with the `WRITE_SECURE_SETTINGS` permission. Yo
 Copy and paste the following command into **aShell** and press the **Execute (Run)** button:
 
 ```sh
-pm grant com.example android.permission.WRITE_SECURE_SETTINGS
+pm grant com.devshort.app android.permission.WRITE_SECURE_SETTINGS
 ```
 
 If successful, the terminal will return to a clean prompt with no error output.
@@ -76,7 +76,7 @@ If successful, the terminal will return to a clean prompt with no error output.
 If you have a computer with `adb` installed, connect your phone via USB cable with **USB Debugging** enabled and run:
 
 ```bash
-adb shell pm grant com.example android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant com.devshort.app android.permission.WRITE_SECURE_SETTINGS
 ```
 
 ---
@@ -107,6 +107,6 @@ adb shell pm grant com.example android.permission.WRITE_SECURE_SETTINGS
 - **Q: How to revoke the permission?**  
   **A:** In aShell or PC ADB, run:
   ```sh
-  pm revoke com.example android.permission.WRITE_SECURE_SETTINGS
+  pm revoke com.devshort.app android.permission.WRITE_SECURE_SETTINGS
   ```
   Or simply uninstall DevToggle.

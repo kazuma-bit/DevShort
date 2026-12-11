@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.ui.MainScreen
 import com.example.ui.theme.MyApplicationTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -22,12 +23,11 @@ class MainActivity : ComponentActivity() {
     private var hasWriteSecurePermission by mutableStateOf(false)
 
     private var settingsObserver: ContentObserver? = null
+    private var refreshJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-
-        refreshState()
 
         // Register content observer for system settings changes
         settingsObserver = DevSettingsManager.registerSettingsObserver(this) {
@@ -59,7 +59,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refreshState() {
-        lifecycleScope.launch {
+        refreshJob?.cancel()
+        refreshJob = lifecycleScope.launch {
             val (devEnabled, usbEnabled, hasPerm) = withContext(Dispatchers.IO) {
                 val dev = DevSettingsManager.isDevSettingsEnabled(this@MainActivity)
                 val usb = DevSettingsManager.isUsbDebuggingEnabled(this@MainActivity)

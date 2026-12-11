@@ -1,7 +1,6 @@
 package com.example
 
 import android.Manifest
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -72,7 +71,9 @@ object DevSettingsManager {
                 )
             } catch (_: Exception) {
             }
-            vibrate(context)
+            if (result) {
+                vibrate(context)
+            }
             result
         } catch (e: Exception) {
             Log.e(TAG, "Failed to write development_settings_enabled", e)
@@ -105,9 +106,12 @@ object DevSettingsManager {
                 Settings.Global.ADB_ENABLED,
                 if (enabled) 1 else 0
             )
-            vibrate(context)
+            if (result) {
+                vibrate(context)
+            }
             result
         } catch (e: Exception) {
+            Log.e(TAG, "Failed to write adb_enabled", e)
             false
         }
     }

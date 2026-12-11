@@ -24,13 +24,12 @@ class DevToggleTileService : TileService() {
             val currentState = DevSettingsManager.isDevSettingsEnabled(context)
             val newState = !currentState
             val success = DevSettingsManager.setDevSettingsEnabled(context, newState)
-            if (success) {
-                Toast.makeText(
-                    context,
-                    if (newState) "Developer Options: ON" else "Developer Options: OFF",
-                    Toast.LENGTH_SHORT
-                ).show()
+            val messageRes = if (success) {
+                if (newState) R.string.msg_widget_dev_on else R.string.msg_widget_dev_off
+            } else {
+                R.string.msg_toggle_failed
             }
+            Toast.makeText(context, context.getString(messageRes), Toast.LENGTH_SHORT).show()
             updateTileState()
             DevToggleWidgetProvider.updateAllWidgets(context)
         } else {
@@ -56,7 +55,7 @@ class DevToggleTileService : TileService() {
             }
             Toast.makeText(
                 context,
-                "Grant ADB permission in DevToggle for 1-tap shade toggling",
+                context.getString(R.string.msg_tile_needs_adb),
                 Toast.LENGTH_LONG
             ).show()
         }

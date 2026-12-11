@@ -21,12 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -47,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -160,7 +156,7 @@ fun AdbPermissionCard(
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Security,
+                        painter = painterResource(R.drawable.ic_security),
                         contentDescription = null,
                         tint = statusTint,
                         modifier = Modifier.size(22.dp)
@@ -248,7 +244,7 @@ fun AdbPermissionCard(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Default.Terminal,
+                                painter = painterResource(R.drawable.ic_terminal),
                                 contentDescription = null,
                                 tint = extendedColors.terminalLabel,
                                 modifier = Modifier.size(14.dp)
@@ -330,7 +326,9 @@ fun AdbPermissionCard(
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
-                    imageVector = if (expandedHelp) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    painter = painterResource(
+                        if (expandedHelp) R.drawable.ic_expand_less else R.drawable.ic_expand_more
+                    ),
                     contentDescription = null,
                     tint = colorScheme.primary
                 )
@@ -371,7 +369,7 @@ private fun CopyCommandButton(
         )
     ) {
         Icon(
-            imageVector = Icons.Default.ContentCopy,
+            painter = painterResource(R.drawable.ic_content_copy),
             contentDescription = null,
             modifier = Modifier.size(16.dp)
         )

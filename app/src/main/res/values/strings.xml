@@ -25,11 +25,14 @@
     <string name="msg_permission_granted">Success! WRITE_SECURE_SETTINGS is granted</string>
     <string name="msg_permission_not_detected">Permission not detected yet. Make sure to run the ADB command.</string>
     <string name="msg_open_settings_failed">Could not open settings</string>
+    <string name="msg_widget_dev_on">Developer Options: ON</string>
+    <string name="msg_widget_dev_off">Developer Options: OFF</string>
+    <string name="msg_toggle_failed">Failed to toggle setting</string>
+    <string name="msg_widget_needs_adb">Grant ADB permission in DevToggle for direct 1-tap toggling</string>
+    <string name="msg_tile_needs_adb">Grant ADB permission in DevToggle for 1-tap shade toggling</string>
     <string name="footer_tagline">DevToggle • Fast developer settings switch &amp; widget</string>
 
     <!-- Hero Toggle Card -->
-    <string name="hero_status_active">DEVELOPER OPTIONS ACTIVE</string>
-    <string name="hero_status_disabled">DEVELOPER OPTIONS DISABLED</string>
     <string name="hero_title">Developer Options</string>
     <string name="hero_subtitle_enabled">Currently Enabled (1)</string>
     <string name="hero_subtitle_disabled">Currently Disabled (0)</string>
@@ -37,9 +40,6 @@
 
     <!-- Widget Preview Card -->
     <string name="widget_card_title">Home Widget</string>
-    <string name="widget_card_subtitle">1-Tap toggle right from your home screen</string>
-    <string name="widget_preview_label">Widget Live Preview (Tap below to test)</string>
-    <string name="widget_preview_title">Developer Settings</string>
     <string name="widget_preview_click_label">Test widget toggle</string>
     <string name="widget_add_button">Pin Widget</string>
     <string name="widget_a11y_state_on">Developer Options widget, currently ON. Tap to toggle.</string>
@@ -50,7 +50,6 @@
     <string name="adb_ready_title">1-Tap Toggle Ready</string>
     <string name="adb_status_granted">WRITE_SECURE_SETTINGS Granted</string>
     <string name="adb_status_required">Requires One-Time ADB Grant</string>
-    <string name="adb_granted_body">Full background permission granted! Tapping the Home Screen Widget or Quick Settings Tile toggles developer options instantly without navigating away.</string>
     <string name="adb_required_body">Android protects system settings. Without ADB permission, widget taps will open the Developer Options screen directly. To unlock silent 1-tap toggling, run the command below.</string>
     <string name="adb_terminal_label">ADB Shell Command</string>
     <string name="adb_tap_to_copy">TAP TO COPY</string>
@@ -64,16 +63,15 @@
 
     <!-- Quick Settings Tile Card -->
     <string name="qs_card_title">QS Shade Tile</string>
-    <string name="qs_card_subtitle">Toggle from Android\'s notification pull-down</string>
     <string name="qs_status_active">Active</string>
     <string name="qs_status_inactive">Inactive</string>
     <string name="qs_add_button">Add Tile</string>
     <string name="qs_added_feedback">Dev Options tile added to Quick Settings!</string>
+    <string name="qs_already_added_feedback">Dev Options tile is already in Quick Settings</string>
     <string name="qs_add_fallback_feedback">Swipe down notification shade, tap pencil icon to add tile</string>
     <string name="qs_legacy_tip">Swipe down shade, tap pencil to add \'Dev Options\'.</string>
 
     <!-- Extra Dev Tools Card -->
-    <string name="extra_card_title">Developer Quick Controls</string>
     <string name="extra_usb_title">USB Debugging</string>
     <string name="extra_usb_active">Active (adb enabled)</string>
     <string name="extra_usb_disabled">Disabled</string>
